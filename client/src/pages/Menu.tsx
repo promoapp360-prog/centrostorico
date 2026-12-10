@@ -64,7 +64,7 @@ export default function Menu() {
       )}
 
       {/* Barra categorie */}
-      <nav aria-label="Categorie" className="sticky top-0 z-30 border-y border-brown/10 bg-cream/90 backdrop-blur-md">
+      <nav aria-label="Categorie" className="sticky top-0 z-30 border-y border-brown/10 bg-cream/95 backdrop-blur-md">
         <div ref={navRef} className="fade-edge-r mx-auto flex max-w-2xl gap-6 overflow-x-auto px-5 pt-1 [&>a]:pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((c) => (
             <a
@@ -127,11 +127,11 @@ function Splash() {
   );
 }
 
-function Ornament({ className = "" }: { className?: string }) {
+function Ornament({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
-    <div className={`flex items-center justify-center gap-3 text-brown/40 ${className}`} aria-hidden>
+    <div className={`flex items-center justify-center gap-3 ${light ? "text-cream/55" : "text-brown/40"} ${className}`} aria-hidden>
       <span className="h-px w-14 bg-gradient-to-r from-transparent to-current" />
-      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 rotate-45 fill-rose"><rect width="12" height="12" /></svg>
+      <svg viewBox="0 0 12 12" className={`h-2.5 w-2.5 rotate-45 ${light ? "fill-amber" : "fill-rose"}`}><rect width="12" height="12" /></svg>
       <span className="h-px w-14 bg-gradient-to-l from-transparent to-current" />
     </div>
   );
@@ -139,14 +139,20 @@ function Ornament({ className = "" }: { className?: string }) {
 
 function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-b from-[#8CA995] via-[#BBD0C0] via-50% to-cream">
-      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-9 pt-9 text-center">
-        <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] sm:w-[210px]" />
-        <h1 className="sr-only">Menu {name}</h1>
-        <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-[#4F3324] sm:text-[2.8rem]">{tagline}</p>
-        <Ornament className="anim-rise anim-rise-3 mt-5" />
-        <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.25rem] italic text-brown">Colazione, caffè e aperitivi</p>
-        <figure className="anim-rise anim-rise-3 mt-6 rounded-t-[130px] rounded-b-xl bg-cream p-1.5 shadow-[0_22px_40px_-22px_rgba(46,40,36,0.55)] ring-1 ring-oak/35">
+    <header className="relative">
+      {/* Parete di muschio stabilizzato, come in sala */}
+      <div className="relative overflow-hidden bg-forest bg-cover bg-center text-cream" style={{ backgroundImage: "url(/muschio.webp)" }}>
+        <div className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/45 to-forest/80" aria-hidden />
+        <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-40 pt-9 text-center">
+          <img src="/logo-crema.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] drop-shadow-[0_2px_10px_rgba(20,28,22,0.45)] sm:w-[210px]" />
+          <h1 className="sr-only">Menu {name}</h1>
+          <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-amber drop-shadow-[0_1px_6px_rgba(20,28,22,0.5)] sm:text-[2.8rem]">{tagline}</p>
+          <Ornament light className="anim-rise anim-rise-3 mt-5" />
+          <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.25rem] italic text-cream/90">Colazione, caffè e aperitivi</p>
+        </div>
+      </div>
+      <div className="relative z-10 -mt-36 flex justify-center px-5 pb-9">
+        <figure className="anim-rise anim-rise-3 rounded-t-[130px] rounded-b-xl bg-cream p-1.5 shadow-[0_22px_40px_-18px_rgba(20,28,22,0.7)] ring-1 ring-oak/35">
           <img
             src="/scugnizzi-quadro.webp"
             alt="Dipinto di tre scugnizzi che ridono su una scalinata di Napoli: uno porta un cesto di pane, uno beve un caffè"
@@ -233,8 +239,8 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
   const link = "inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-cream/25 px-4 text-[15px] font-bold text-cream transition hover:bg-cream/10";
   const hours = useMemo(() => s.hours.split("\n").filter(Boolean), [s.hours]);
   return (
-    <footer className="relative mt-12 overflow-hidden bg-forest text-cream">
-      <div className="slats" aria-hidden />
+    <footer className="fluted relative mt-12 overflow-hidden text-cream">
+      <div className="led" aria-hidden />
       <div className="mx-auto max-w-2xl px-5 pb-10 pt-12">
         <img src="/logo-crema.png" alt={s.name} className="w-36" />
         <p className="mt-5 flex items-start gap-3 text-[16px]">
@@ -267,7 +273,7 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
             </a>
           )}
         </div>
-        <p className="mt-9 border-t border-cream/15 pt-5 text-[13px] text-cream/60">
+        <p className="mt-9 border-t border-cream/15 pt-5 text-[13px] text-cream/75">
           Per allergie e intolleranze chiedi al personale.
           <br />
           Realizzato da{" "}

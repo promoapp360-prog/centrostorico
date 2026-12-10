@@ -71,9 +71,16 @@
   .no-print { display: none !important; }
 }
 
-/* Fascia a doghe di rovere con luce calda: richiama il fronte del bancone */
-.slats {
-  height: 18px;
-  background: repeating-linear-gradient(90deg, #906750 0 7px, #2e2824 7px 10px);
-  box-shadow: 0 2px 0 #ebc08a, 0 4px 14px rgba(235, 192, 138, 0.55);
+/* Bancone cannettato: doghe di rovere scuro con fessure d'ombra */
+.fluted {
+  background-color: #2a1f18;
+  background-image:
+    linear-gradient(to bottom, rgba(26, 19, 15, 0.55), rgba(26, 19, 15, 0.1) 40%, rgba(26, 19, 15, 0.5)),
+    repeating-linear-gradient(90deg, #6a4b38 0 5px, #57402f 5px 10px, #2a1d15 10px 13px);
+}
+/* Striscia LED calda sotto il piano */
+.led {
+  height: 3px;
+  background: #ebc08a;
+  box-shadow: 0 0 14px 3px rgba(235, 192, 138, 0.55);
 }
