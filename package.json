@@ -16,6 +16,7 @@
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
+    "@fontsource/karla": "^5.3.1",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "connect-pg-simple": "^10.0.0",
@@ -32,7 +33,6 @@
     "@electric-sql/pglite-socket": "^0.3.3",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/great-vibes": "^5.3.1",
-    "@fontsource/lato": "^5.3.1",
     "@types/compression": "^1.8.1",
     "@types/connect-pg-simple": "^7.0.3",
     "@types/express": "^5.0.6",

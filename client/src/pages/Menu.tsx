@@ -46,8 +46,8 @@ export default function Menu() {
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
         <img src="/logo-marrone.png" alt="Centro Storico" className="w-40" />
-        <p className="font-display text-xl">Il menu non si carica in questo momento.</p>
-        <button className="btn btn-primary" onClick={reload}>Riprova</button>
+        <p className="font-display text-xl">Il menu non si è caricato. Riproviamo insieme?</p>
+        <button className="btn btn-primary" onClick={reload}>Ricarica il menu</button>
       </div>
     );
 
@@ -81,8 +81,8 @@ export default function Menu() {
             />
           </figure>
           <div className="min-w-0">
-            <p style={{ textWrap: "balance" }} className="font-script text-[1.95rem] leading-[1.05] text-[#4F3324]">{s.tagline}</p>
-            <p className="mt-1 font-display text-[1.1rem] italic text-brown-soft">Colazione, caffè e aperitivi</p>
+            <p style={{ textWrap: "balance" }} className="font-script text-[1.85rem] leading-[1.1] text-[#4F3324]">{s.tagline}</p>
+            <p className="mt-1 font-display text-[1.2rem] font-semibold italic text-brown-soft">Colazione, caffè e aperitivi</p>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export default function Menu() {
               enterKeyHint="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Cerca nel menu…"
+              placeholder="Cosa ti va oggi?" aria-label="Cerca nel menu"
               className="h-12 w-full rounded-full border border-brown/15 bg-white/80 pl-12 pr-11 text-[16px] text-brown placeholder:text-brown/55 focus:border-sage-deep focus:outline-none"
             />
             {q && (
@@ -127,7 +127,7 @@ export default function Menu() {
                 type="button"
                 aria-pressed={cat === c.id}
                 onClick={() => pick(c.id)}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-[14px] font-bold transition ${
+                className={`shrink-0 rounded-full px-4 py-2.5 text-[15px] font-semibold transition ${
                   cat === c.id ? "bg-sage-deep text-white shadow-[0_6px_14px_-6px_rgba(74,104,86,0.8)]" : "border border-brown/15 bg-white/80 text-brown hover:bg-white"
                 }`}
               >
@@ -140,9 +140,9 @@ export default function Menu() {
         <main ref={listRef} className="space-y-5 px-5 pb-6 pt-2">
           {shown.length === 0 && (
             <div className="rounded-2xl border border-brown/10 bg-white/70 px-5 py-8 text-center">
-              <p className="font-display text-xl">Nessun prodotto trovato</p>
-              <p className="mt-1 text-[15px] text-brown/70">Prova con un'altra parola o guarda tutto il menu.</p>
-              <button className="btn btn-soft mt-4" onClick={() => { setQ(""); setCat(null); }}>Mostra tutto il menu</button>
+              <p className="font-display text-xl">Qui non troviamo niente di simile</p>
+              <p className="mt-1 text-[15px] text-brown/70">Prova con un'altra parola, oppure sfoglia tutto il menu.</p>
+              <button className="btn btn-soft mt-4" onClick={() => { setQ(""); setCat(null); }}>Sfoglia tutto il menu</button>
             </div>
           )}
           {shown.map((c) => {
@@ -186,7 +186,7 @@ export default function Menu() {
 
 function BarButton({ icon: Icon, label, onClick, active }: { icon: LucideIcon; label: string; onClick: () => void; active?: boolean }) {
   return (
-    <button type="button" onClick={onClick} className={`relative flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12px] font-bold ${active ? "text-sage-deep" : "text-brown/75"}`}>
+    <button type="button" onClick={onClick} className={`relative flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12.5px] font-semibold ${active ? "text-sage-deep" : "text-brown/75"}`}>
       {active && <span className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-sage-deep" aria-hidden />}
       <Icon className="h-6 w-6" aria-hidden />
       {label}
@@ -195,7 +195,7 @@ function BarButton({ icon: Icon, label, onClick, active }: { icon: LucideIcon; l
 }
 function BarLink({ icon: Icon, label, href, external }: { icon: LucideIcon; label: string; href: string; external?: boolean }) {
   return (
-    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12px] font-bold text-brown/75">
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12.5px] font-semibold text-brown/75">
       <Icon className="h-6 w-6" aria-hidden />
       {label}
     </a>
@@ -264,8 +264,8 @@ function Item({ p, onZoom }: { p: PublicProduct; onZoom: () => void }) {
         </button>
       )}
       <div className="min-w-0 flex-1">
-        <h3 className={`text-[16px] font-bold leading-snug ${out ? "text-brown/55 line-through decoration-brown/30" : "text-brown"}`}>{p.name}</h3>
-        {p.description && <p className="mt-0.5 text-[13.5px] leading-snug text-brown/70">{p.description}</p>}
+        <h3 className={`text-[17px] font-semibold leading-snug ${out ? "text-brown/55 line-through decoration-brown/30" : "text-brown"}`}>{p.name}</h3>
+        {p.description && <p className="mt-0.5 text-[14.5px] leading-[1.4] text-brown/70">{p.description}</p>}
         {(out || p.tags.length > 0) && (
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {out && <span className="rounded-full bg-brown px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cream">Esaurito</span>}
@@ -278,7 +278,7 @@ function Item({ p, onZoom }: { p: PublicProduct; onZoom: () => void }) {
         )}
       </div>
       {p.priceCents != null && (
-        <span className={`shrink-0 pt-px text-[16px] font-bold [font-variant-numeric:lining-nums_tabular-nums] ${out ? "text-brown/55" : "text-copper"}`}>{formatEuro(p.priceCents)}</span>
+        <span className={`shrink-0 pt-px text-[17px] font-bold [font-variant-numeric:lining-nums_tabular-nums] ${out ? "text-brown/55" : "text-copper"}`}>{formatEuro(p.priceCents)}</span>
       )}
     </li>
   );
@@ -349,7 +349,7 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
           )}
         </div>
         <p className="mt-9 border-t border-cream/15 pt-5 text-[13px] text-cream/75">
-          Per allergie e intolleranze chiedi al personale.
+          Hai allergie o intolleranze? Chiedi pure al nostro personale.
           <br />
           Realizzato da{" "}
           <a href="https://promoapp.it" target="_blank" rel="noopener noreferrer" className="font-bold text-cream underline-offset-2 hover:underline">
