@@ -76,7 +76,7 @@ export default function Menu() {
                 document.getElementById(`cat-${c.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
               className={`shrink-0 border-b-2 pb-2 font-display text-[1.12rem] font-semibold tracking-wide transition ${
-                active === c.id ? "border-brown text-brown" : "border-transparent text-brown/60 hover:text-brown"
+                active === c.id ? "border-brown text-brown" : "border-transparent text-brown/75 hover:text-brown"
               }`}
             >
               {c.name}
@@ -131,7 +131,7 @@ function Ornament({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-3 text-brown/40 ${className}`} aria-hidden>
       <span className="h-px w-14 bg-gradient-to-r from-transparent to-current" />
-      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 rotate-45 fill-current"><rect width="12" height="12" /></svg>
+      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 rotate-45 fill-rose"><rect width="12" height="12" /></svg>
       <span className="h-px w-14 bg-gradient-to-l from-transparent to-current" />
     </div>
   );
@@ -139,7 +139,7 @@ function Ornament({ className = "" }: { className?: string }) {
 
 function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
-    <header className="relative overflow-hidden">
+    <header className="relative overflow-hidden bg-gradient-to-b from-[#B6CDBC] via-sage-soft to-cream">
       <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-2 pt-9 text-center">
         <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] sm:w-[210px]" />
         <h1 className="sr-only">Menu {name}</h1>
@@ -189,7 +189,7 @@ function Item({ p, onZoom }: { p: PublicProduct; onZoom: () => void }) {
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {out && <span className="rounded-full bg-brown px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cream">Esaurito</span>}
               {p.tags.map((t) => (
-                <span key={t} className="rounded-full border border-sage-deep/50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#566040]">
+                <span key={t} className="rounded-full border border-sage-deep/50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#3f5c4b]">
                   {TAGS[t]}
                 </span>
               ))}
@@ -231,19 +231,17 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
   const link = "inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-cream/25 px-4 text-[15px] font-bold text-cream transition hover:bg-cream/10";
   const hours = useMemo(() => s.hours.split("\n").filter(Boolean), [s.hours]);
   return (
-    <footer className="relative mt-10 overflow-hidden bg-brown text-cream">
-      <svg className="absolute -top-px left-0 w-full text-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" height="34" aria-hidden>
-        <path d="M0 0h1440v20c-240 40-480 40-720 20S240 10 0 40z" fill="currentColor" />
-      </svg>
-      <div className="mx-auto max-w-2xl px-5 pb-10 pt-16">
+    <footer className="relative mt-12 overflow-hidden bg-forest text-cream">
+      <div className="slats" aria-hidden />
+      <div className="mx-auto max-w-2xl px-5 pb-10 pt-12">
         <img src="/logo-crema.png" alt={s.name} className="w-36" />
         <p className="mt-5 flex items-start gap-3 text-[16px]">
-          <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden />
+          <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
           <span>{s.address}</span>
         </p>
         {hours.length > 0 && (
           <div className="mt-3 flex items-start gap-3 text-[16px]">
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden />
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
             <div>{hours.map((l, i) => <p key={i}>{l}</p>)}</div>
           </div>
         )}

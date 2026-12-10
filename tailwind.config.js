@@ -4,9 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: { DEFAULT: "#F6EEDD", deep: "#EDE2C8", soft: "#FBF7EC" },
-        brown: { DEFAULT: "#4A2712", coffee: "#6B3A1E", soft: "#8A5A3C" },
-        sage: { DEFAULT: "#B9BFA0", deep: "#7F8866", soft: "#DDE0CB" },
+        cream: { DEFAULT: "#F4F2EC", deep: "#E7E4DA", soft: "#FAF9F5" },
+        brown: { DEFAULT: "#2E2824", coffee: "#6E4A36", soft: "#6A6058" },
+        sage: { DEFAULT: "#A9C2B0", deep: "#557462", soft: "#DCE8DF" },
+        rose: "#B98F7E",
+        forest: "#2C3A30",
+        amber: "#EBC08A",
+        oak: "#906750",
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', "Georgia", "serif"],

@@ -97,8 +97,8 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
       }}
       className="flex h-11 w-[60px] shrink-0 items-center justify-center disabled:opacity-50"
     >
-      <span className={`relative h-8 w-[54px] rounded-full transition-colors ${checked ? "bg-[#5f6a47]" : "bg-brown/30"}`}>
-        <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow-[0_1px_3px_rgba(74,39,18,0.35)] transition-transform ${checked ? "translate-x-[22px]" : ""}`} />
+      <span className={`relative h-8 w-[54px] rounded-full transition-colors ${checked ? "bg-[#4a6856]" : "bg-brown/30"}`}>
+        <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow-[0_1px_3px_rgba(46,40,36,0.35)] transition-transform ${checked ? "translate-x-[22px]" : ""}`} />
       </span>
     </button>
   );

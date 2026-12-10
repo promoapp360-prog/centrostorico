@@ -180,7 +180,7 @@ export default function Products() {
                 ) : (
                   <div className="flex w-[76px] flex-col items-center">
                     <Switch checked={p.available} onChange={(v) => toggleAvailable(p, v)} label={`${p.name}: disponibile`} />
-                    <span className={`-mt-1 text-[11px] font-bold uppercase tracking-wider ${p.available ? "text-[#566040]" : "text-brown/65"}`}>
+                    <span className={`-mt-1 text-[11px] font-bold uppercase tracking-wider ${p.available ? "text-[#3f5c4b]" : "text-brown/65"}`}>
                       {p.available ? "Disponibile" : "Esaurito"}
                     </span>
                   </div>
