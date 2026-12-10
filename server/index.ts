@@ -50,7 +50,7 @@ async function start() {
     const { createServer } = await import("vite");
     const vite = await createServer({
       configFile: path.join(root, "vite.config.ts"),
-      server: { middlewareMode: true, hmr: { server } },
+      server: { middlewareMode: true, hmr: { server }, allowedHosts: true },
       appType: "custom",
     });
     app.use(vite.middlewares);
