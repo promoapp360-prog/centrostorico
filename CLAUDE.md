@@ -13,7 +13,7 @@ Menu digitale QR + pannello admin per Bar Centro Storico, Via Santa Maria 47, Qu
 
 ## Regole del cliente
 - Interfaccia 100% italiana; prezzi `€ 1,20`; fuso `Europe/Rome`.
-- Palette (presa dal locale): marmo #F4F2EC, grafite #2E2824, menta #8CA995 (parete), rovere #906750 / #6E4A36, rosa antico #B98F7E (sgabelli), rame #A15D3E (pendenti, prezzi e pulsante), verde foresta #2C3A30 (piè di pagina), ambra #EBC08A (luce LED). Font: Cormorant Garamond, Karla, Great Vibes.
+- Palette (presa dal locale): marmo #F4F2EC, grafite #2E2824, menta #8CA995 (parete), rovere #906750 / #6E4A36, rosa antico #B98F7E (sgabelli), rame #A15D3E (pendenti, prezzi e pulsante), verde foresta #2C3A30 (piè di pagina), ambra #EBC08A (luce LED). Font: Cormorant Garamond, Karla, Allura.
 - Mai emoji come icone: solo `lucide-react`/SVG.
 - Footer pubblico: "Realizzato da PromoApp" → promoapp.it.
 - Nei materiali per il cliente non compare il nome del titolare di PromoApp.

@@ -236,7 +236,7 @@ function Hero({ name, tagline }: { name: string; tagline: string }) {
           </div>
         </div>
       </div>
-      <p className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 whitespace-nowrap rounded-full bg-copper px-7 pb-1.5 pt-1 font-script text-[1.65rem] leading-[1.3] text-white shadow-[0_10px_20px_-8px_rgba(91,45,25,0.7)]">
+      <p className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 whitespace-nowrap rounded-full bg-copper px-7 pb-1.5 pt-1 font-script text-[1.9rem] leading-[1.25] tracking-[0.01em] text-white shadow-[0_10px_20px_-8px_rgba(91,45,25,0.7)]">
         {tagline}
       </p>
     </header>

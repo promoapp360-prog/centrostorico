@@ -16,7 +16,7 @@ export default {
       fontFamily: {
         display: ['"Cormorant Garamond"', "Georgia", "serif"],
         sans: ["Karla", "system-ui", "sans-serif"],
-        script: ['"Great Vibes"', "cursive"],
+        script: ['"Allura"', "cursive"],
       },
     },
   },

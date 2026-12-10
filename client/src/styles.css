@@ -6,7 +6,7 @@
 @import "@fontsource/karla/latin-500.css";
 @import "@fontsource/karla/latin-600.css";
 @import "@fontsource/karla/latin-700.css";
-@import "@fontsource/great-vibes/latin-400.css";
+@import "@fontsource/allura/latin-400.css";
 
 @tailwind base;
 @tailwind components;
