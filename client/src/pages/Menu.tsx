@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Coffee, MapPin, MessageCircle, Phone, Clock, X, Info } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Clock, X, Info } from "lucide-react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { digits, formatEuro, instagramUrl, mapsUrl } from "../lib/format";
@@ -64,8 +64,8 @@ export default function Menu() {
       )}
 
       {/* Barra categorie */}
-      <nav aria-label="Categorie" className="sticky top-0 z-30 mt-5 border-y border-brown/10 bg-cream/90 backdrop-blur-md">
-        <div ref={navRef} className="fade-edge-r mx-auto flex max-w-2xl gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav aria-label="Categorie" className="sticky top-0 z-30 mt-3 border-y border-brown/10 bg-cream/90 backdrop-blur-md">
+        <div ref={navRef} className="fade-edge-r mx-auto flex max-w-2xl gap-6 overflow-x-auto px-5 pt-1 [&>a]:pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((c) => (
             <a
               key={c.id}
@@ -75,8 +75,8 @@ export default function Menu() {
                 e.preventDefault();
                 document.getElementById(`cat-${c.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`shrink-0 rounded-full px-4 py-2 text-[14px] font-bold transition ${
-                active === c.id ? "bg-brown text-cream" : "bg-sage-soft text-brown hover:bg-sage/60"
+              className={`shrink-0 border-b-2 pb-2 font-display text-[1.12rem] font-semibold tracking-wide transition ${
+                active === c.id ? "border-brown text-brown" : "border-transparent text-brown/60 hover:text-brown"
               }`}
             >
               {c.name}
@@ -87,16 +87,13 @@ export default function Menu() {
 
       <main className="mx-auto max-w-2xl px-5 pb-6 pt-4">
         {categories.map((c) => (
-          <section key={c.id} id={`cat-${c.id}`} className="scroll-mt-16 pt-6">
-            <div className="flex items-center gap-4">
-              <h2 className="flex min-w-0 items-center gap-2.5 rounded-xl bg-sage-soft px-3.5 py-2 font-display text-[1.12rem] font-bold uppercase leading-tight tracking-wide text-brown-coffee sm:text-[1.3rem]">
-                <Coffee className="h-5 w-5 shrink-0" aria-hidden />
-                {c.name}
-              </h2>
-              <span className="h-px min-w-3 flex-1 bg-brown/20" aria-hidden />
+          <section key={c.id} id={`cat-${c.id}`} className="scroll-mt-14 pt-10">
+            <div className="text-center">
+              <Ornament />
+              <h2 className="mt-3 font-display text-[1.85rem] font-semibold leading-tight tracking-wide text-brown-coffee sm:text-[2.2rem]">{c.name}</h2>
+              {c.note && <p className="mt-1 font-display text-[1.05rem] italic text-brown-soft">{c.note}</p>}
             </div>
-            {c.note && <p className="mt-2 font-display text-[1.05rem] italic text-brown-soft">{c.note}</p>}
-            <ul className="mt-2 divide-y divide-brown/[0.07]">
+            <ul className="mt-4 divide-y divide-brown/[0.07]">
               {c.products.map((p) => (
                 <Item key={p.id} p={p} onZoom={() => setZoom(p)} />
               ))}
@@ -130,26 +127,33 @@ function Splash() {
   );
 }
 
+function Ornament({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex items-center justify-center gap-3 text-brown/40 ${className}`} aria-hidden>
+      <span className="h-px w-14 bg-gradient-to-r from-transparent to-current" />
+      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 rotate-45 fill-current"><rect width="12" height="12" /></svg>
+      <span className="h-px w-14 bg-gradient-to-l from-transparent to-current" />
+    </div>
+  );
+}
+
 function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
     <header className="relative overflow-hidden">
-      <div className="relative mx-auto max-w-2xl">
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-2 pt-9 text-center">
+        <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] sm:w-[210px]" />
+        <h1 className="sr-only">Menu {name}</h1>
+        <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-brown-coffee sm:text-[2.8rem]">{tagline}</p>
+        <Ornament className="anim-rise anim-rise-3 mt-5" />
+        <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.2rem] italic text-brown-soft">Colazione, caffè e aperitivi</p>
         <img
-          src="/chiesa.png"
-          alt=""
-          aria-hidden
-          width={624}
-          height={572}
-          className="pointer-events-none absolute -right-14 top-3 w-[270px] max-w-none select-none opacity-60 [mask-image:linear-gradient(to_right,transparent_0%,#000_55%)] sm:right-0 sm:w-[360px] sm:[mask-image:linear-gradient(to_right,transparent_0%,#000_40%,#000_90%,transparent_100%)]"
+          src="/scugnizzi.webp"
+          alt="Disegno a penna di quattro scugnizzi che giocano a pallone nei vicoli"
+          width={760}
+          height={614}
+          loading="eager"
+          className="anim-rise anim-rise-3 mt-4 w-full max-w-[430px] select-none opacity-90 [mask-image:radial-gradient(ellipse_70%_72%_at_50%_50%,#000_58%,transparent_100%)]"
         />
-        <div className="relative flex flex-col px-5 pb-6 pt-7">
-          <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[150px] sm:w-[190px]" />
-          <h1 className="sr-only">Menu {name}</h1>
-          <p className="anim-rise anim-rise-2 mt-3 font-script text-[2.1rem] leading-none text-brown-coffee sm:text-[2.5rem]">{tagline}</p>
-          <div className="anim-rise anim-rise-3 mt-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-brown-soft">
-            <span>Colazione</span><span aria-hidden>•</span><span>Caffè</span><span aria-hidden>•</span><span>Aperitivi</span>
-          </div>
-        </div>
       </div>
     </header>
   );
