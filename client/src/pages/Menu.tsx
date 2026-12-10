@@ -64,7 +64,7 @@ export default function Menu() {
       )}
 
       {/* Barra categorie */}
-      <nav aria-label="Categorie" className="sticky top-0 z-30 mt-3 border-y border-brown/10 bg-cream/90 backdrop-blur-md">
+      <nav aria-label="Categorie" className="sticky top-0 z-30 border-y border-brown/10 bg-cream/90 backdrop-blur-md">
         <div ref={navRef} className="fade-edge-r mx-auto flex max-w-2xl gap-6 overflow-x-auto px-5 pt-1 [&>a]:pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((c) => (
             <a
@@ -140,20 +140,22 @@ function Ornament({ className = "" }: { className?: string }) {
 function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
     <header className="relative overflow-hidden bg-gradient-to-b from-[#8CA995] via-[#BBD0C0] via-50% to-cream">
-      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-2 pt-9 text-center">
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-9 pt-9 text-center">
         <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] sm:w-[210px]" />
         <h1 className="sr-only">Menu {name}</h1>
         <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-[#4F3324] sm:text-[2.8rem]">{tagline}</p>
         <Ornament className="anim-rise anim-rise-3 mt-5" />
         <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.25rem] italic text-brown">Colazione, caffè e aperitivi</p>
-        <img
-          src="/scugnizzi.webp"
-          alt="Disegno a penna di quattro scugnizzi che giocano a pallone nei vicoli"
-          width={760}
-          height={614}
-          loading="eager"
-          className="anim-rise anim-rise-3 mt-4 w-full max-w-[430px] select-none opacity-90 [mask-image:radial-gradient(ellipse_70%_72%_at_50%_50%,#000_58%,transparent_100%)]"
-        />
+        <figure className="anim-rise anim-rise-3 mt-6 rounded-t-[130px] rounded-b-xl bg-cream p-1.5 shadow-[0_22px_40px_-22px_rgba(46,40,36,0.55)] ring-1 ring-oak/35">
+          <img
+            src="/scugnizzi-quadro.webp"
+            alt="Dipinto di tre scugnizzi che ridono su una scalinata di Napoli: uno porta un cesto di pane, uno beve un caffè"
+            width={640}
+            height={730}
+            loading="eager"
+            className="block w-[236px] select-none rounded-t-[124px] rounded-b-lg sm:w-[270px]"
+          />
+        </figure>
       </div>
     </header>
   );
