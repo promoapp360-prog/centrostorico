@@ -82,7 +82,7 @@ export default function Menu() {
           </figure>
           <div className="min-w-0">
             <p style={{ textWrap: "balance" }} className="font-script text-[1.85rem] leading-[1.1] text-[#4F3324]">{s.tagline}</p>
-            <p className="mt-1 font-display text-[1.2rem] font-semibold italic text-brown-soft">Colazione, caffè e aperitivi</p>
+            <p className="mt-1 font-display text-[1.2rem] font-semibold italic text-brown-soft">Colazione, Caffè e Aperitivi</p>
           </div>
         </div>
 
