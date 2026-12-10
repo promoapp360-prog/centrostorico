@@ -2,11 +2,12 @@
 @import "@fontsource/cormorant-garamond/latin-600.css";
 @import "@fontsource/cormorant-garamond/latin-700.css";
 @import "@fontsource/cormorant-garamond/latin-600-italic.css";
-@import "@fontsource/karla/latin-400.css";
-@import "@fontsource/karla/latin-500.css";
-@import "@fontsource/karla/latin-600.css";
-@import "@fontsource/karla/latin-700.css";
-@import "@fontsource/allura/latin-400.css";
+
+@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:400;src:url("/fonts/karla-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:500;src:url("/fonts/karla-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:600;src:url("/fonts/karla-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Karla";font-style:normal;font-display:swap;font-weight:700;src:url("/fonts/karla-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Allura";font-style:normal;font-display:swap;font-weight:400;src:url("/fonts/allura-latin-400-normal.woff2") format("woff2");}
 
 @tailwind base;
 @tailwind components;
