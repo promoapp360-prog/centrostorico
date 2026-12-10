@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapPin, MessageCircle, Phone, Clock, X, Info } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Clock, X, Info, Lock } from "lucide-react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { digits, formatEuro, instagramUrl, mapsUrl } from "../lib/format";
@@ -275,6 +275,9 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
             PromoApp
           </a>
         </p>
+        <a href="/admin" className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold text-cream/75 underline-offset-2 transition hover:text-cream hover:underline">
+          <Lock className="h-4 w-4" aria-hidden /> Area gestione
+        </a>
       </div>
     </footer>
   );
