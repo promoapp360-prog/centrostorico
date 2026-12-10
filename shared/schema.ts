@@ -100,7 +100,7 @@ export const categoryInput = z.object({
 export const categoryPatch = categoryInput.partial();
 
 export const SETTING_KEYS = [
-  "name", "tagline", "address", "phone", "whatsapp", "instagram", "hours", "notice",
+  "name", "tagline", "address", "phone", "whatsapp", "instagram", "hours", "closed", "info", "notice",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 export type SettingsMap = Record<SettingKey, string>;
@@ -113,6 +113,8 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   whatsapp: "",
   instagram: "",
   hours: "",
+  closed: "",
+  info: "",
   notice: "",
 };
 
@@ -124,6 +126,8 @@ export const settingsInput = z.object({
   whatsapp: z.string().trim().max(30),
   instagram: z.string().trim().max(100),
   hours: z.string().trim().max(400),
+  closed: z.string().trim().max(300),
+  info: z.string().trim().max(600),
   notice: z.string().trim().max(240),
 });
 

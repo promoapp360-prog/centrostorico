@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Coffee, CupSoda, Info, Lock, MapPin, Martini, Phone, Search, Snowflake, Wine, X, MessageCircle, Clock, type LucideIcon } from "lucide-react";
+import { BookOpen, Coffee, CupSoda, Info, Lock, MapPin, Martini, Phone, Search, Snowflake, Wine, X, MessageCircle, Clock, CalendarOff, type LucideIcon } from "lucide-react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { digits, formatEuro, instagramUrl, mapsUrl } from "../lib/format";
@@ -307,6 +307,7 @@ function Lightbox({ p, onClose }: { p: PublicProduct; onClose: () => void }) {
 function Footer({ s }: { s: PublicMenu["settings"] }) {
   const link = "inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-cream/25 px-4 text-[15px] font-bold text-cream transition hover:bg-cream/10";
   const hours = useMemo(() => s.hours.split("\n").filter(Boolean), [s.hours]);
+  const closed = useMemo(() => s.closed.split("\n").filter(Boolean), [s.closed]);
   return (
     <footer className="fluted relative mt-12 overflow-hidden text-cream">
       <div className="led" aria-hidden />
@@ -316,10 +317,28 @@ function Footer({ s }: { s: PublicMenu["settings"] }) {
           <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
           <span>{s.address}</span>
         </p>
+        {s.phone && (
+          <p className="mt-3 flex items-start gap-3 text-[16px]">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
+            <a href={`tel:${digits(s.phone)}`} className="underline-offset-2 hover:underline">{s.phone}</a>
+          </p>
+        )}
         {hours.length > 0 && (
           <div className="mt-3 flex items-start gap-3 text-[16px]">
             <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
             <div>{hours.map((l, i) => <p key={i}>{l}</p>)}</div>
+          </div>
+        )}
+        {closed.length > 0 && (
+          <div className="mt-3 flex items-start gap-3 text-[16px]">
+            <CalendarOff className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
+            <div><p className="font-bold">Giorni di chiusura</p>{closed.map((l, i) => <p key={i}>{l}</p>)}</div>
+          </div>
+        )}
+        {s.info && (
+          <div className="mt-3 flex items-start gap-3 text-[16px]">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber" aria-hidden />
+            <p className="whitespace-pre-line">{s.info}</p>
           </div>
         )}
         <div className="mt-6 flex flex-wrap gap-3">

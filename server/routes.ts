@@ -30,9 +30,11 @@ const h = (fn: Handler) => (req: Request, res: Response, next: NextFunction) => 
   fn(req, res).catch(next);
 };
 
-export function publicUrl(req: Request) {
-  const fixed = process.env.PUBLIC_URL?.trim().replace(/\/+$/, "");
-  return fixed || `${req.protocol}://${req.get("host")}`;
+/** Indirizzo ufficiale del menu: è quello scritto nel QR, mai l'indirizzo tecnico dell'hosting. */
+const DEFAULT_PUBLIC_URL = "https://centrostorico.promoapp.it";
+
+export function publicUrl(_req?: Request) {
+  return (process.env.PUBLIC_URL?.trim() || DEFAULT_PUBLIC_URL).replace(/\/+$/, "");
 }
 
 function requireAuth(req: Request, _res: Response, next: NextFunction) {

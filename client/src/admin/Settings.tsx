@@ -45,18 +45,40 @@ export default function SettingsPage() {
           <p className="mt-1.5 text-[13px] text-brown/65">Appare in alto nel menu. Lascialo vuoto per toglierlo.</p>
         </div>
 
-        <Field id="s-name" label="Nome del locale" value={f.name} onChange={set("name")} />
-        <Field id="s-tag" label="Frase sotto il logo" value={f.tagline} onChange={set("tagline")} />
-        <Field id="s-addr" label="Indirizzo" value={f.address} onChange={set("address")} />
-        <Field id="s-phone" label="Telefono" value={f.phone} onChange={set("phone")} inputMode="tel" placeholder="081 000 0000" />
-        <Field id="s-wa" label="WhatsApp" value={f.whatsapp} onChange={set("whatsapp")} inputMode="tel" placeholder="+39 333 000 0000" />
-        <Field id="s-ig" label="Instagram" value={f.instagram} onChange={set("instagram")} placeholder="@nomeprofilo" />
-        <div>
-          <label className="label" htmlFor="s-hours">Orari di apertura</label>
-          <textarea id="s-hours" className="field min-h-[96px]" maxLength={400} placeholder={"Lun–Sab 6:00–21:00\nDomenica 7:00–14:00"} value={f.hours} onChange={set("hours")} />
-          <p className="mt-1.5 text-[13px] text-brown/65">Una riga per ogni fascia.</p>
-        </div>
-        <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Salvataggio…" : "Salva impostazioni"}</button>
+        <Section title="Il locale">
+          <Field id="s-name" label="Nome del locale" value={f.name} onChange={set("name")} />
+          <Field id="s-tag" label="Frase sotto il logo" value={f.tagline} onChange={set("tagline")} />
+          <Field id="s-addr" label="Indirizzo" value={f.address} onChange={set("address")} />
+        </Section>
+
+        <Section title="Orari e chiusure">
+          <div>
+            <label className="label" htmlFor="s-hours">Orari di apertura</label>
+            <textarea id="s-hours" className="field min-h-[104px]" maxLength={400} placeholder={"Lun–Sab 6:00–21:00\nDomenica 7:00–14:00"} value={f.hours} onChange={set("hours")} />
+            <p className="mt-1.5 text-[13px] text-brown/65">Una riga per ogni fascia.</p>
+          </div>
+          <div>
+            <label className="label" htmlFor="s-closed">Giorni di chiusura</label>
+            <textarea id="s-closed" className="field min-h-[80px]" maxLength={300} placeholder={"Chiuso il lunedì\n25 dicembre e 1 gennaio"} value={f.closed} onChange={set("closed")} />
+            <p className="mt-1.5 text-[13px] text-brown/65">Giorni di riposo, ferie e festivi. Una riga per ogni voce.</p>
+          </div>
+        </Section>
+
+        <Section title="Contatti">
+          <Field id="s-phone" label="Telefono" value={f.phone} onChange={set("phone")} inputMode="tel" autoComplete="tel" placeholder="081 000 0000" />
+          <Field id="s-wa" label="WhatsApp" value={f.whatsapp} onChange={set("whatsapp")} inputMode="tel" placeholder="+39 333 000 0000" />
+          <Field id="s-ig" label="Instagram" value={f.instagram} onChange={set("instagram")} placeholder="@nomeprofilo" />
+        </Section>
+
+        <Section title="Informazioni">
+          <div>
+            <label className="label" htmlFor="s-info">Informazioni generiche</label>
+            <textarea id="s-info" className="field min-h-[120px]" maxLength={600} placeholder={"Es. Pagamenti con carta accettati. Wi-Fi gratuito. Si accettano prenotazioni per gruppi."} value={f.info} onChange={set("info")} />
+            <p className="mt-1.5 text-[13px] text-brown/65">Compaiono in fondo al menu, sotto gli orari.</p>
+          </div>
+        </Section>
+
+        <div className="sticky bottom-3 z-10"><button className="btn btn-primary w-full shadow-lg" disabled={busy}>{busy ? "Salvataggio…" : "Salva impostazioni"}</button></div>
       </form>
 
       <section className="space-y-3">
@@ -66,6 +88,15 @@ export default function SettingsPage() {
 
       <PasswordForm />
     </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="card space-y-4 p-4">
+      <h2 className="font-display text-xl font-bold">{title}</h2>
+      {children}
+    </section>
   );
 }
 

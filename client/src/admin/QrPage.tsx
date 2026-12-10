@@ -42,7 +42,7 @@ export default function QrPage({ me }: { me: Me }) {
         </div>
       </div>
       <p className="mt-4 text-[13px] text-brown/60">
-        Il link punta a <strong>{me.publicUrl}</strong>. Se il locale avrà un indirizzo web definitivo, il QR va rigenerato e ristampato.
+        Il QR porta a <strong>{me.publicUrl}</strong>.
       </p>
     </div>
   );
