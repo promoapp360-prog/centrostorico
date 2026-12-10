@@ -139,13 +139,13 @@ function Ornament({ className = "" }: { className?: string }) {
 
 function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
-    <header className="relative overflow-hidden bg-gradient-to-b from-[#B6CDBC] via-sage-soft to-cream">
+    <header className="relative overflow-hidden bg-gradient-to-b from-[#8CA995] via-[#BBD0C0] via-50% to-cream">
       <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-2 pt-9 text-center">
         <img src="/logo-marrone.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] sm:w-[210px]" />
         <h1 className="sr-only">Menu {name}</h1>
-        <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-brown-coffee sm:text-[2.8rem]">{tagline}</p>
+        <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-[#4F3324] sm:text-[2.8rem]">{tagline}</p>
         <Ornament className="anim-rise anim-rise-3 mt-5" />
-        <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.2rem] italic text-brown-soft">Colazione, caffè e aperitivi</p>
+        <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.25rem] italic text-brown">Colazione, caffè e aperitivi</p>
         <img
           src="/scugnizzi.webp"
           alt="Disegno a penna di quattro scugnizzi che giocano a pallone nei vicoli"

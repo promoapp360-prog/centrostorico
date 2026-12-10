@@ -20,7 +20,7 @@
     background-image: radial-gradient(1200px 500px at 50% -10%, #e9f1ea 0%, transparent 70%);
   }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
-  ::selection { background: #a9c2b0; color: #2e2824; }
+  ::selection { background: #8ca995; color: #2e2824; }
   input, textarea { caret-color: #6e4a36; }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
   * { scrollbar-color: rgba(46, 40, 36, 0.28) transparent; scrollbar-width: thin; }
