@@ -68,7 +68,7 @@ export default function Menu() {
   return (
     <div className="min-h-screen bg-sage-soft/60 sm:py-6">
       <div className="mx-auto min-h-screen max-w-[480px] overflow-hidden bg-cream pb-[76px] sm:min-h-0 sm:rounded-[2rem] sm:shadow-[0_30px_80px_-30px_rgba(46,40,36,0.5)]">
-        <Hero name={s.name} address={s.address} />
+        <Hero name={s.name} tagline={s.tagline} />
 
         <div className="flex items-center gap-4 px-5 pt-9">
           <figure className="shrink-0 rounded-t-full rounded-b-lg bg-cream p-1 shadow-[0_10px_22px_-12px_rgba(46,40,36,0.6)] ring-1 ring-oak/35">
@@ -81,8 +81,7 @@ export default function Menu() {
             />
           </figure>
           <div className="min-w-0">
-            <p style={{ textWrap: "balance" }} className="font-script text-[1.85rem] leading-[1.1] text-[#4F3324]">{s.tagline}</p>
-            <p className="mt-1 font-display text-[1.2rem] font-semibold italic text-brown-soft">Colazione, Caffè e Aperitivi</p>
+            <p className="font-display text-[1.35rem] font-semibold italic text-brown-soft">Colazione, Caffè e Aperitivi</p>
           </div>
         </div>
 
@@ -220,7 +219,7 @@ function Splash() {
   );
 }
 
-function Hero({ name, address }: { name: string; address: string }) {
+function Hero({ name, tagline }: { name: string; tagline: string }) {
   return (
     <header className="relative">
       <div className="bg-forest py-2 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-cream/80">Menu digitale</div>
@@ -237,14 +236,9 @@ function Hero({ name, address }: { name: string; address: string }) {
           </div>
         </div>
       </div>
-      <a
-        href={mapsUrl(address)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute bottom-0 left-1/2 z-10 inline-flex min-h-[44px] -translate-x-1/2 translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-copper px-5 text-[14px] font-bold text-white shadow-[0_10px_20px_-8px_rgba(91,45,25,0.7)]"
-      >
-        <MapPin className="h-[18px] w-[18px]" aria-hidden /> {address.replace(/, Quarto \(NA\)$/, "")}, Quarto
-      </a>
+      <p className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 translate-y-1/2 whitespace-nowrap rounded-full bg-copper px-7 pb-1.5 pt-1 font-script text-[1.65rem] leading-[1.3] text-white shadow-[0_10px_20px_-8px_rgba(91,45,25,0.7)]">
+        {tagline}
+      </p>
     </header>
   );
 }
