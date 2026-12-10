@@ -12,12 +12,12 @@ async function main() {
   }
 
   // 2) Account admin (creato o aggiornato con i Secrets)
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase() || "admin"; // accesso con sola password: il nome interno non serve per entrare
   const password = process.env.ADMIN_PASSWORD;
-  if (!email || !password) {
-    console.warn("ADMIN_EMAIL / ADMIN_PASSWORD non impostate: account admin non creato.");
+  if (!password) {
+    console.warn("ADMIN_PASSWORD non impostata: account admin non creato.");
   } else {
-    if (password.length < 8) throw new Error("ADMIN_PASSWORD deve avere almeno 8 caratteri.");
+    if (password.length < 5) throw new Error("ADMIN_PASSWORD deve avere almeno 5 caratteri.");
     const passwordHash = await bcrypt.hash(password, 10);
     const [existing] = await db.select().from(users).where(eq(users.email, email));
     if (existing) {

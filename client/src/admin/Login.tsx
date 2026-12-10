@@ -2,7 +2,6 @@ import { useState } from "react";
 import { api } from "../lib/api";
 
 export default function Login({ onDone }: { onDone: () => void }) {
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -12,7 +11,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
     setBusy(true);
     setErr("");
     try {
-      await api("/api/auth/login", { body: { email, password } });
+      await api("/api/auth/login", { body: { password } });
       onDone();
     } catch (e) {
       setErr((e as Error).message);
@@ -28,12 +27,8 @@ export default function Login({ onDone }: { onDone: () => void }) {
       <p className="mt-1 text-center text-[15px] text-brown/70">Accedi per modificare prodotti, prezzi e foto.</p>
       <form onSubmit={submit} className="mt-7 space-y-4">
         <div>
-          <label htmlFor="email" className="label">Email</label>
-          <input id="email" className="field" type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </div>
-        <div>
           <label htmlFor="pw" className="label">Password</label>
-          <input id="pw" className="field" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input id="pw" className="field" type="password" autoComplete="current-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} required />
         </div>
         {err && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[15px] font-bold text-red-700">{err}</p>}
         <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Accesso in corso…" : "Accedi"}</button>

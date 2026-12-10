@@ -184,13 +184,20 @@ export function registerRoutes(app: Express) {
     h(async (req, res) => {
       const ip = req.ip || "n/d";
       if (!loginAllowed(ip)) throw new HttpError(429, "Troppi tentativi. Riprova tra qualche minuto.");
-      const body = z.object({ email: z.string().trim().toLowerCase().email(), password: z.string().min(1) }).safeParse(req.body);
-      if (!body.success) throw new HttpError(400, "Inserisci email e password");
-      const [user] = await db.select().from(users).where(eq(users.email, body.data.email));
-      const ok = user ? await bcrypt.compare(body.data.password, user.passwordHash) : false;
-      if (!user || !ok) {
+      const body = z.object({ password: z.string().min(1).max(100) }).safeParse(req.body);
+      if (!body.success) throw new HttpError(400, "Inserisci la password");
+      // Accesso con sola password: esiste un unico account amministratore.
+      const admins = await db.select().from(users);
+      let user: (typeof admins)[number] | undefined;
+      for (const u of admins) {
+        if (await bcrypt.compare(body.data.password, u.passwordHash)) {
+          user = u;
+          break;
+        }
+      }
+      if (!user) {
         loginFailed(ip);
-        throw new HttpError(401, "Email o password non corretti");
+        throw new HttpError(401, "Password non corretta");
       }
       attempts.delete(ip);
       await new Promise<void>((resolve, reject) =>
@@ -224,7 +231,7 @@ export function registerRoutes(app: Express) {
     requireAuth,
     h(async (req, res) => {
       const body = z
-        .object({ current: z.string().min(1), next: z.string().min(8, "La nuova password deve avere almeno 8 caratteri").max(100) })
+        .object({ current: z.string().min(1), next: z.string().min(5, "La nuova password deve avere almeno 5 caratteri").max(100) })
         .parse(req.body);
       const [user] = await db.select().from(users).where(eq(users.id, req.session.userId!));
       if (!user || !(await bcrypt.compare(body.current, user.passwordHash)))

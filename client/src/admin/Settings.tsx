@@ -107,8 +107,8 @@ function PasswordForm() {
         <input id="pw-cur" type="password" autoComplete="current-password" className="field" value={cur} onChange={(e) => setCur(e.target.value)} required />
       </div>
       <div>
-        <label className="label" htmlFor="pw-new">Nuova password (almeno 8 caratteri)</label>
-        <input id="pw-new" type="password" autoComplete="new-password" className="field" minLength={8} value={next} onChange={(e) => setNext(e.target.value)} required />
+        <label className="label" htmlFor="pw-new">Nuova password (almeno 5 caratteri)</label>
+        <input id="pw-new" type="password" autoComplete="new-password" className="field" minLength={5} value={next} onChange={(e) => setNext(e.target.value)} required />
       </div>
       <button className="btn btn-soft w-full" disabled={busy}><KeyRound className="h-5 w-5" aria-hidden /> {busy ? "Salvataggio…" : "Cambia password"}</button>
     </form>

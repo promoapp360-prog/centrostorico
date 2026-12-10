@@ -25,8 +25,8 @@ Vedi `.env.example`.
 | --- | --- |
 | `DATABASE_URL` | Connessione PostgreSQL (la fornisce l'hosting) |
 | `SESSION_SECRET` | Stringa casuale lunga (min. 32 caratteri) per le sessioni |
-| `ADMIN_EMAIL` | Email dell'account admin iniziale |
-| `ADMIN_PASSWORD` | Password iniziale (min. 8 caratteri); il titolare può cambiarla dal pannello |
+| `ADMIN_EMAIL` | Facoltativa: nome interno dell'account (default `admin`); l'accesso al pannello è con la sola password |
+| `ADMIN_PASSWORD` | Password iniziale (min. 5 caratteri); il titolare può cambiarla dal pannello |
 | `PUBLIC_URL` | Indirizzo pubblico del menu usato nel QR (es. `https://menu.centrostorico.it`). Se vuoto si ricava dalla richiesta |
 
 ## Comandi
