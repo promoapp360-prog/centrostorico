@@ -1,42 +1,45 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapPin, MessageCircle, Phone, Clock, X, Info, Lock } from "lucide-react";
+import { BookOpen, Coffee, CupSoda, Info, Lock, MapPin, Martini, Phone, Search, Snowflake, Wine, X, MessageCircle, Clock, type LucideIcon } from "lucide-react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { digits, formatEuro, instagramUrl, mapsUrl } from "../lib/format";
 import { TAGS, type PublicMenu, type PublicProduct } from "../../../shared/schema";
 
+const plain = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Icona della categoria, scelta dal nome (solo icone lucide, mai emoji). */
+function categoryIcon(name: string): LucideIcon {
+  const n = plain(name);
+  if (/spritz|aperitiv/.test(n)) return Martini;
+  if (/long|drink|cocktail|vino/.test(n)) return Wine;
+  if (/fredd|shake|ghiacc/.test(n)) return Snowflake;
+  if (/ciocc|infus|te |tisan/.test(n)) return CupSoda;
+  return Coffee;
+}
+
 export default function Menu() {
   const { data, error, loading, reload } = useApi(() => api<PublicMenu>("/api/menu"));
-  const [active, setActive] = useState<number | null>(null);
+  const [cat, setCat] = useState<number | null>(null);
+  const [q, setQ] = useState("");
   const [zoom, setZoom] = useState<PublicProduct | null>(null);
-  const navRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (data) document.title = `Menu | ${data.settings.name}`;
   }, [data]);
 
-  // Evidenzia nella barra la categoria che si sta leggendo.
-  useEffect(() => {
-    if (!data) return;
-    const sections = data.categories.map((c) => document.getElementById(`cat-${c.id}`)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis[0]) setActive(Number(vis[0].target.id.replace("cat-", "")));
-      },
-      { rootMargin: "-25% 0px -65% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, [data]);
-
-  useEffect(() => {
-    const chip = navRef.current?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
-    if (chip && navRef.current) {
-      const box = navRef.current;
-      box.scrollTo({ left: chip.offsetLeft - box.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
-    }
-  }, [active]);
+  const query = plain(q.trim());
+  const shown = useMemo(() => {
+    if (!data) return [];
+    return data.categories
+      .filter((c) => cat == null || c.id === cat)
+      .map((c) => ({
+        ...c,
+        products: query ? c.products.filter((p) => plain(`${p.name} ${p.description ?? ""}`).includes(query)) : c.products,
+      }))
+      .filter((c) => c.products.length > 0);
+  }, [data, cat, query]);
 
   if (loading) return <Splash />;
   if (error || !data)
@@ -49,63 +52,153 @@ export default function Menu() {
     );
 
   const { settings: s, categories } = data;
+  const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const pick = (id: number | null) => {
+    setCat(id);
+    requestAnimationFrame(() => {
+      const top = (listRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 70;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+    });
+  };
+  const focusSearch = () => {
+    goTop();
+    setTimeout(() => searchRef.current?.focus(), 350);
+  };
 
   return (
-    <div className="min-h-screen">
-      <Hero name={s.name} tagline={s.tagline} />
+    <div className="min-h-screen bg-sage-soft/60 sm:py-6">
+      <div className="mx-auto min-h-screen max-w-[480px] overflow-hidden bg-cream pb-[76px] sm:min-h-0 sm:rounded-[2rem] sm:shadow-[0_30px_80px_-30px_rgba(46,40,36,0.5)]">
+        <Hero name={s.name} address={s.address} />
 
-      {s.notice && (
-        <div className="mx-auto -mt-1 max-w-2xl px-5">
-          <div className="flex items-start gap-3 rounded-2xl border border-sage-deep/30 bg-sage-soft px-4 py-3 text-[15px]">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" aria-hidden />
-            <p>{s.notice}</p>
+        <div className="flex items-center gap-4 px-5 pt-9">
+          <figure className="shrink-0 rounded-t-full rounded-b-lg bg-cream p-1 shadow-[0_10px_22px_-12px_rgba(46,40,36,0.6)] ring-1 ring-oak/35">
+            <img
+              src="/scugnizzi-quadro.webp"
+              alt="Dipinto di tre scugnizzi che ridono su una scalinata di Napoli"
+              width={640}
+              height={730}
+              className="block h-[84px] w-[74px] rounded-t-full rounded-b-md object-cover object-top"
+            />
+          </figure>
+          <div className="min-w-0">
+            <p style={{ textWrap: "balance" }} className="font-script text-[1.95rem] leading-[1.05] text-[#4F3324]">{s.tagline}</p>
+            <p className="mt-1 font-display text-[1.1rem] italic text-brown-soft">Colazione, caffè e aperitivi</p>
           </div>
         </div>
-      )}
 
-      {/* Barra categorie */}
-      <nav aria-label="Categorie" className="sticky top-0 z-30 border-y border-brown/10 bg-cream/95 backdrop-blur-md">
-        <div ref={navRef} className="fade-edge-r mx-auto flex max-w-2xl gap-6 overflow-x-auto px-5 pt-1 [&>a]:pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {categories.map((c) => (
-            <a
-              key={c.id}
-              data-chip={c.id}
-              href={`#cat-${c.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(`cat-${c.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className={`shrink-0 border-b-2 pb-2 font-display text-[1.12rem] font-semibold tracking-wide transition ${
-                active === c.id ? "border-brown text-brown" : "border-transparent text-brown/75 hover:text-brown"
-              }`}
-            >
-              {c.name}
-            </a>
-          ))}
+        {s.notice && (
+          <div className="mx-5 mt-5">
+            <div className="flex items-start gap-3 rounded-2xl border border-sage-deep/30 bg-sage-soft px-4 py-3 text-[15px]">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-sage-deep" aria-hidden />
+              <p>{s.notice}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Ricerca */}
+        <div className="px-5 pt-6">
+          <label className="relative block">
+            <span className="sr-only">Cerca nel menu</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-brown/50" aria-hidden />
+            <input
+              ref={searchRef}
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Cerca nel menu…"
+              className="h-12 w-full rounded-full border border-brown/15 bg-white/80 pl-12 pr-11 text-[16px] text-brown placeholder:text-brown/55 focus:border-sage-deep focus:outline-none"
+            />
+            {q && (
+              <button type="button" onClick={() => setQ("")} aria-label="Cancella la ricerca" className="absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-brown/60">
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            )}
+          </label>
+        </div>
+
+        {/* Categorie */}
+        <nav aria-label="Categorie" className="sticky top-0 z-30 mt-3 bg-cream/95 backdrop-blur-md">
+          <div className="fade-edge-r flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {[{ id: null as number | null, name: "Tutti" }, ...categories.map((c) => ({ id: c.id as number | null, name: c.name }))].map((c) => (
+              <button
+                key={c.id ?? "tutti"}
+                type="button"
+                aria-pressed={cat === c.id}
+                onClick={() => pick(c.id)}
+                className={`shrink-0 rounded-full px-4 py-2.5 text-[14px] font-bold transition ${
+                  cat === c.id ? "bg-sage-deep text-white shadow-[0_6px_14px_-6px_rgba(74,104,86,0.8)]" : "border border-brown/15 bg-white/80 text-brown hover:bg-white"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <main ref={listRef} className="space-y-5 px-5 pb-6 pt-2">
+          {shown.length === 0 && (
+            <div className="rounded-2xl border border-brown/10 bg-white/70 px-5 py-8 text-center">
+              <p className="font-display text-xl">Nessun prodotto trovato</p>
+              <p className="mt-1 text-[15px] text-brown/70">Prova con un'altra parola o guarda tutto il menu.</p>
+              <button className="btn btn-soft mt-4" onClick={() => { setQ(""); setCat(null); }}>Mostra tutto il menu</button>
+            </div>
+          )}
+          {shown.map((c) => {
+            const Icon = categoryIcon(c.name);
+            return (
+              <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`h-${c.id}`} className="overflow-hidden rounded-2xl border border-brown/10 bg-white/85 shadow-[0_10px_26px_-18px_rgba(46,40,36,0.5)]">
+                <div className="border-b border-brown/10 bg-[#EFE6D6] px-4 py-3">
+                  <h2 id={`h-${c.id}`} className="flex items-center gap-2.5 font-display text-[1.2rem] font-bold uppercase leading-tight tracking-wide text-brown">
+                    <Icon className="h-5 w-5 shrink-0 text-sage-deep" aria-hidden />
+                    {c.name}
+                  </h2>
+                  {c.note && <p className="mt-0.5 font-display text-[1rem] italic text-brown-soft">{c.note}</p>}
+                </div>
+                <ul className="divide-y divide-brown/[0.08] px-4">
+                  {c.products.map((p) => (
+                    <Item key={p.id} p={p} onZoom={() => setZoom(p)} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </main>
+
+        <Footer s={s} />
+      </div>
+
+      {/* Barra in basso, pensata per il telefono */}
+      <nav aria-label="Azioni rapide" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-brown/10 bg-cream/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[480px] justify-around">
+          <BarButton icon={BookOpen} label="Menu" active onClick={goTop} />
+          <BarButton icon={Search} label="Cerca" onClick={focusSearch} />
+          {s.phone && <BarLink icon={Phone} label="Chiama" href={`tel:${digits(s.phone)}`} />}
+          <BarLink icon={MapPin} label="Dove siamo" href={mapsUrl(s.address)} external />
         </div>
       </nav>
 
-      <main className="mx-auto max-w-2xl px-5 pb-6 pt-4">
-        {categories.map((c) => (
-          <section key={c.id} id={`cat-${c.id}`} className="scroll-mt-14 pt-10">
-            <div className="text-center">
-              <Ornament />
-              <h2 className="mt-3 font-display text-[1.85rem] font-semibold leading-tight tracking-wide text-brown-coffee sm:text-[2.2rem]">{c.name}</h2>
-              {c.note && <p className="mt-1 font-display text-[1.05rem] italic text-brown-soft">{c.note}</p>}
-            </div>
-            <ul className="mt-4 divide-y divide-brown/[0.07]">
-              {c.products.map((p) => (
-                <Item key={p.id} p={p} onZoom={() => setZoom(p)} />
-              ))}
-            </ul>
-          </section>
-        ))}
-      </main>
-
-      <Footer s={s} />
-
       {zoom && <Lightbox p={zoom} onClose={() => setZoom(null)} />}
     </div>
+  );
+}
+
+function BarButton({ icon: Icon, label, onClick, active }: { icon: LucideIcon; label: string; onClick: () => void; active?: boolean }) {
+  return (
+    <button type="button" onClick={onClick} className={`relative flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12px] font-bold ${active ? "text-sage-deep" : "text-brown/75"}`}>
+      {active && <span className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-sage-deep" aria-hidden />}
+      <Icon className="h-6 w-6" aria-hidden />
+      {label}
+    </button>
+  );
+}
+function BarLink({ icon: Icon, label, href, external }: { icon: LucideIcon; label: string; href: string; external?: boolean }) {
+  return (
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[12px] font-bold text-brown/75">
+      <Icon className="h-6 w-6" aria-hidden />
+      {label}
+    </a>
   );
 }
 
@@ -127,42 +220,31 @@ function Splash() {
   );
 }
 
-function Ornament({ className = "", light = false }: { className?: string; light?: boolean }) {
-  return (
-    <div className={`flex items-center justify-center gap-3 ${light ? "text-cream/55" : "text-brown/40"} ${className}`} aria-hidden>
-      <span className="h-px w-14 bg-gradient-to-r from-transparent to-current" />
-      <svg viewBox="0 0 12 12" className={`h-2.5 w-2.5 rotate-45 ${light ? "fill-amber" : "fill-rose"}`}><rect width="12" height="12" /></svg>
-      <span className="h-px w-14 bg-gradient-to-l from-transparent to-current" />
-    </div>
-  );
-}
-
-function Hero({ name, tagline }: { name: string; tagline: string }) {
+function Hero({ name, address }: { name: string; address: string }) {
   return (
     <header className="relative">
-      {/* Parete di muschio stabilizzato, come in sala */}
-      <div className="relative overflow-hidden bg-forest bg-cover bg-center text-cream" style={{ backgroundImage: "url(/muschio.webp)" }}>
-        <div className="absolute inset-0 bg-gradient-to-b from-forest/70 via-forest/45 to-forest/80" aria-hidden />
-        <div className="relative mx-auto flex max-w-2xl flex-col items-center px-5 pb-40 pt-9 text-center">
-          <img src="/logo-crema.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[168px] drop-shadow-[0_2px_10px_rgba(20,28,22,0.45)] sm:w-[210px]" />
-          <h1 className="sr-only">Menu {name}</h1>
-          <p className="anim-rise anim-rise-2 mt-2 font-script text-[2.3rem] leading-none text-amber drop-shadow-[0_1px_6px_rgba(20,28,22,0.5)] sm:text-[2.8rem]">{tagline}</p>
-          <Ornament light className="anim-rise anim-rise-3 mt-5" />
-          <p className="anim-rise anim-rise-3 mt-3 font-display text-[1.25rem] italic text-cream/90">Colazione, caffè e aperitivi</p>
+      <div className="bg-forest py-2 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-cream/80">Menu digitale</div>
+      {/* Doghe di rovere ai lati, parete di muschio a forma di arco */}
+      <div className="wood-slats pt-3">
+        <div
+          className="relative overflow-hidden rounded-[50%_50%_0_0/70px_70px_0_0] bg-forest bg-cover bg-center"
+          style={{ backgroundImage: "url(/muschio.webp)" }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-forest/75 via-forest/50 to-forest/80" aria-hidden />
+          <div className="relative flex flex-col items-center px-5 pb-12 pt-12 text-center">
+            <img src="/logo-crema.png" alt={name} width={592} height={534} fetchPriority="high" className="anim-rise w-[158px] drop-shadow-[0_2px_10px_rgba(20,28,22,0.5)]" />
+            <h1 className="sr-only">Menu {name}</h1>
+          </div>
         </div>
       </div>
-      <div className="relative z-10 -mt-36 flex justify-center px-5 pb-9">
-        <figure className="anim-rise anim-rise-3 rounded-t-[130px] rounded-b-xl bg-cream p-1.5 shadow-[0_22px_40px_-18px_rgba(20,28,22,0.7)] ring-1 ring-oak/35">
-          <img
-            src="/scugnizzi-quadro.webp"
-            alt="Dipinto di tre scugnizzi che ridono su una scalinata di Napoli: uno porta un cesto di pane, uno beve un caffè"
-            width={640}
-            height={730}
-            loading="eager"
-            className="block w-[236px] select-none rounded-t-[124px] rounded-b-lg sm:w-[270px]"
-          />
-        </figure>
-      </div>
+      <a
+        href={mapsUrl(address)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute bottom-0 left-1/2 z-10 inline-flex min-h-[44px] -translate-x-1/2 translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-copper px-5 text-[14px] font-bold text-white shadow-[0_10px_20px_-8px_rgba(91,45,25,0.7)]"
+      >
+        <MapPin className="h-[18px] w-[18px]" aria-hidden /> {address.replace(/, Quarto \(NA\)$/, "")}, Quarto
+      </a>
     </header>
   );
 }
@@ -170,41 +252,34 @@ function Hero({ name, tagline }: { name: string; tagline: string }) {
 function Item({ p, onZoom }: { p: PublicProduct; onZoom: () => void }) {
   const out = !p.available;
   return (
-    <li className="py-3.5">
-      <div className="flex gap-3.5">
-        {p.thumbUrl && (
-          <button
-            type="button"
-            onClick={onZoom}
-            aria-label={`Ingrandisci la foto: ${p.name}`}
-            className="h-[78px] w-[78px] shrink-0 overflow-hidden rounded-2xl bg-cream-deep ring-1 ring-brown/10"
-          >
-            <img src={p.thumbUrl} alt={p.name} loading="lazy" width={78} height={78} className="h-full w-full object-cover" />
-          </button>
-        )}
-        <div className="min-w-0 flex-1">
-          <div className="flex items-end gap-2">
-            <h3 className={`font-display text-[1.18rem] font-semibold leading-snug ${out ? "text-brown/55 line-through decoration-brown/30" : ""}`}>{p.name}</h3>
-            {p.priceCents != null && (
-              <>
-                <span className="leader mb-1.5 min-w-3 flex-1" aria-hidden />
-                <span className={`shrink-0 font-display text-[1.2rem] font-bold [font-variant-numeric:lining-nums_tabular-nums] ${out ? "text-brown/55" : ""}`}>{formatEuro(p.priceCents)}</span>
-              </>
-            )}
+    <li className="flex gap-3.5 py-3.5">
+      {p.thumbUrl && (
+        <button
+          type="button"
+          onClick={onZoom}
+          aria-label={`Ingrandisci la foto: ${p.name}`}
+          className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl bg-cream-deep ring-1 ring-brown/10"
+        >
+          <img src={p.thumbUrl} alt={p.name} loading="lazy" width={72} height={72} className="h-full w-full object-cover" />
+        </button>
+      )}
+      <div className="min-w-0 flex-1">
+        <h3 className={`text-[16px] font-bold leading-snug ${out ? "text-brown/55 line-through decoration-brown/30" : "text-brown"}`}>{p.name}</h3>
+        {p.description && <p className="mt-0.5 text-[13.5px] leading-snug text-brown/70">{p.description}</p>}
+        {(out || p.tags.length > 0) && (
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {out && <span className="rounded-full bg-brown px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cream">Esaurito</span>}
+            {p.tags.map((t) => (
+              <span key={t} className="rounded-full border border-sage-deep/50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#3f5c4b]">
+                {TAGS[t]}
+              </span>
+            ))}
           </div>
-          {p.description && <p className="mt-0.5 text-[14px] leading-snug text-brown/70">{p.description}</p>}
-          {(out || p.tags.length > 0) && (
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              {out && <span className="rounded-full bg-brown px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cream">Esaurito</span>}
-              {p.tags.map((t) => (
-                <span key={t} className="rounded-full border border-sage-deep/50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#3f5c4b]">
-                  {TAGS[t]}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </div>
+      {p.priceCents != null && (
+        <span className={`shrink-0 pt-px text-[16px] font-bold [font-variant-numeric:lining-nums_tabular-nums] ${out ? "text-brown/55" : "text-copper"}`}>{formatEuro(p.priceCents)}</span>
+      )}
     </li>
   );
 }

@@ -84,3 +84,6 @@
   background: #ebc08a;
   box-shadow: 0 0 14px 3px rgba(235, 192, 138, 0.55);
 }
+
+/* Doghe di rovere (angoli dell'intestazione) */
+.wood-slats { background: repeating-linear-gradient(90deg, #906750 0 7px, #6e4a36 7px 10px, #2e2824 10px 12px); }

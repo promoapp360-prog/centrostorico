@@ -11,6 +11,7 @@ export default {
         forest: "#2C3A30",
         amber: "#EBC08A",
         oak: "#906750",
+        copper: "#A15D3E",
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', "Georgia", "serif"],
